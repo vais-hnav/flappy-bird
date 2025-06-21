@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
   db:
     image: postgres:14
@@ -12,8 +14,7 @@ services:
       - "5432:5432"
 
   backend:
-    build:
-      context: ./CI_CD_PROJECT/backend
+    image: vaishnvcr7/flappy-football-backend:latest
     container_name: flappy-football-backend
     environment:
       - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -23,8 +24,7 @@ services:
       - db
 
   frontend:
-    build:
-      context: ./CI_CD_PROJECT/frontend
+    image: vaishnvcr7/flappy-football-frontend:latest
     container_name: flappy-football-frontend
     ports:
       - "8080:80"
